@@ -65,3 +65,25 @@ REG-E-08 | Whitespace around inputs | email= SOM@EX.COM | Trimmed; lowercased; s
 REG-E-09 | High Unicode in username (policy allow?) | uname=ผู้ใช้ | If only ASCII allowed → 400; otherwise success
 REG-E-10 | Rapid double-submit | Same form submitted twice within 1s | First success; second rejected as duplicate (idempotency key)
 REG-E-11 | Network retry with same idempotency key | Repeat request | Single account; 200/201 idempotent response
+
+## Security cases (abuse, privacy, transport, auth)
+
+ID | Scenario | Input | Expected result
+-- | -- | -- | --
+REG-SEC-01 | HTTP (no TLS) | POST over http:// | 400/426; reject non-HTTPS; HSTS enabled
+REG-SEC-02 | SQL injection in fields | uname=admin'-- | 400; no crash; WAF/log alert; no DB errors leaked
+REG-SEC-03 | Script injection in name | name=<script>alert(1)</script> | 400 or stored safely; output escaped; no XSS
+REG-SEC-04 | Email/username enumeration attempt | try existing vs non-existing | Same generic message/time for both paths; no timing oracle
+REG-SEC-05 | Brute force registration | 50 attempts/IP/min | 429 with rate-limit headers; captcha challenge after N
+REG-SEC-06 | Token leakage check | Include HTML in email with token | Token is single-use, short TTL, bound to user+client; cannot be replayed
+REG-SEC-07 | Expired verification token | token expired after 24h | 400; “Link expired”; provide safe resend
+REG-SEC-08 | Token reuse | click link twice | First activates; second says already used (no info leaks)
+REG-SEC-09 | CSRF on register POST | Missing/invalid CSRF | 403; session invalidated; rotate tokens
+REG-SEC-10 | PII in logs | Submit valid data | Verify logs redact email/phone (or partial mask), never log passwords
+REG-SEC-11 | Password storage | After success | Verify bcrypt/argon2id with cost, plus application-level pepper; no plaintext
+REG-SEC-12 | Weak JWT/Session cookie flags | After verification & login | Secure, HttpOnly, SameSite=Lax/Strict, short TTL, rotation on privilege change
+REG-SEC-13 | Reused compromised password | Against haveibeenpwned list | 400; “Choose a stronger password”
+REG-SEC-14 | Unicode confusables in username | uname=аdmin (Cyrillic a) | 400 or flagged; prevent impersonation
+REG-SEC-15 | Overlong payload/DoS | 10MB form body | 413; request size limited; no crash
+REG-SEC-16 | Header tampering | Missing Content-Type: application/json | 415; proper error; no parsing confusion
+REG-SEC-17 | Audit trail | Any registration | Entry includes IP, UA hash, timestamp; PII masked
