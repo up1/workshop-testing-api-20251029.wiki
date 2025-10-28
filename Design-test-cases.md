@@ -49,3 +49,19 @@ REG-F-16 | Leading/trailing spaces in password | pass= Pa$$w0rd2025! | 400; “P
 REG-F-17 | Common/compromised password | pass=Password123! (in deny list) | 400; “Choose a stronger password”
 REG-F-18 | CSRF token missing/invalid (UI form) | no/invalid CSRF header | 403; “Request invalid or expired”
 REG-F-19 | Captcha missing when required | captcha omitted after threshold | 429/400; “Complete verification”
+
+## Edge cases (boundaries, i18n, odd but valid)
+
+ID | Scenario | Input | Expected result
+-- | -- | -- | --
+REG-E-01 | Username at min length | uname=abc | Success
+REG-E-02 | Username at max length | uname (30 chars) | Success; stored exactly
+REG-E-03 | Email with plus-tag | email=somchai+test@example.com | Success; uniqueness based on full address
+REG-E-04 | Email with IDN domain | email=user@โดเมน.ไทย | Success if IDN supported; stored in canonical form
+REG-E-05 | Name with diacritics/emoji stripped policy | name=José / Somchai 😀 | Accept diacritics; reject emoji if policy says so → either success or 400 with message
+REG-E-06 | Very old DOB but valid | dob=1900-01-01 | Success if age≥13; optional warning if age>120
+REG-E-07 | Password just at policy threshold | Abcdef1! (8 chars) | Success
+REG-E-08 | Whitespace around inputs | email= SOM@EX.COM | Trimmed; lowercased; success
+REG-E-09 | High Unicode in username (policy allow?) | uname=ผู้ใช้ | If only ASCII allowed → 400; otherwise success
+REG-E-10 | Rapid double-submit | Same form submitted twice within 1s | First success; second rejected as duplicate (idempotency key)
+REG-E-11 | Network retry with same idempotency key | Repeat request | Single account; 200/201 idempotent response
