@@ -84,4 +84,12 @@ Scenario: Successful checkout with valid details
 
 ```
 
+## More ...
+* Non-functional test scenarios
+  * performance
+  * load
+  * security
+  * usability
+  * accessibility
+
 
