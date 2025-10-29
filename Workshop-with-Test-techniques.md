@@ -89,3 +89,21 @@ Condition | Payment Method | Coupon Applied | Expected Discount
 * Shipping method (Standard, Express)
 * Order value (below or above $100)
 * Membership level (Normal, VIP)
+
+## Technique 4: State Transition Testing
+
+### Concept:
+* Test how the system changes state after user actions.
+
+### Example States:
+1. Cart Empty
+2. Cart Not Empty
+3. Checkout Started
+4. Order Placed
+
+From State | Event | To State | Expected Behavior
+-- | -- | -- | --
+Cart Empty | Add product | Cart Not Empty | Product added
+Cart Not Empty | Click “Checkout” | Checkout Started | Display payment form
+Checkout Started | Confirm order | Order Placed | Show confirmation screen
+Checkout Started | Cancel | Cart Not Empty | Back to cart view
