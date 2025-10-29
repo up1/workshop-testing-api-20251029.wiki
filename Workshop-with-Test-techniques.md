@@ -44,3 +44,30 @@ TC03 | 150 | Error: “Quantity exceeds stock limit”
 * Discount code field (valid, invalid, expired)
 * Payment type (credit card, PayPal, COD)
 
+## Technique 2: Boundary Value Analysis (BVA)
+### Concept:
+* Test the edges of valid and invalid input ranges.
+
+### Example (Checkout Flow):
+```
+Field: Total cart value eligible for free shipping = $50
+
+Boundaries:
+
+Just below: $49.99
+
+Exact: $50.00
+
+Just above: $50.01
+```
+
+### Test cases
+Test ID | Cart Value | Expected Result
+-- | -- | --
+TC04 | 49.99 | Shipping fee applied
+TC05 | 50.00 | Free shipping applied
+TC06 | 50.01 | Free shipping applied
+
+### More
+* Design BVA tests for coupon discount thresholds, e.g., “10% off for orders above $100”.
+
