@@ -110,3 +110,24 @@ Checkout Started | Cancel | Cart Not Empty | Back to cart view
 
 ### More
 * Draw a state diagram and write tests for transitions like “Order Cancelled” → “Cart Restored”
+
+## Technique 5: Use Case Testing
+
+### Concept:
+* Create tests based on real user flow
+
+### Example Use Case: “Successful Checkout”
+
+Steps:
+* User logs in
+* Adds product to cart
+* Applies valid coupon
+* Proceeds to checkout
+* Enters valid payment info
+* Confirms order
+
+### Expected Result:
+* Order confirmation displayed, email sent, order recorded in DB
+
+### Workshop Task:
+* Design one alternate flow test case (e.g., payment failed, coupon invalid, address missing)
