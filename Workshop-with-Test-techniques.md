@@ -107,3 +107,6 @@ Cart Empty | Add product | Cart Not Empty | Product added
 Cart Not Empty | Click “Checkout” | Checkout Started | Display payment form
 Checkout Started | Confirm order | Order Placed | Show confirmation screen
 Checkout Started | Cancel | Cart Not Empty | Back to cart view
+
+### More
+* Draw a state diagram and write tests for transitions like “Order Cancelled” → “Cart Restored”
