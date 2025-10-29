@@ -56,7 +56,7 @@ TS015 | TC019 | Security: ensure no sensitive info stored | Review network logs 
 TS009 | TC020 | Order confirmation email validation | Complete checkout | — | Email confirmation sent to registered email
 
 
-## summary function areas
+## Summary function areas
 
 Functional Area | Test Scenarios | Example Test Cases
 -- | -- | --
@@ -67,4 +67,21 @@ Discounts & coupons | TS006 | TC010–TC011
 Order confirmation | TS008–TS009 | TC013, TC020
 User flow | TS010–TS011 | TC014–TC015
 Security & error handling | TS015 | TC019
+
+## Example in BDD (Gherkin) Format
+```
+Feature: E-commerce Checkout
+
+Scenario: Successful checkout with valid details
+  Given the user has added items to the cart
+  And is on the checkout page
+  When the user enters valid shipping information
+  And selects "Credit Card" as payment method
+  And enters valid card details
+  And clicks "Place Order"
+  Then the system should display "Order Confirmed"
+  And send a confirmation email to the user
+
+```
+
 
