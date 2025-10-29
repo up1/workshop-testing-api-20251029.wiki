@@ -71,3 +71,21 @@ TC06 | 50.01 | Free shipping applied
 ### More
 * Design BVA tests for coupon discount thresholds, e.g., “10% off for orders above $100”.
 
+## Technique 3: Decision Table Testing
+
+### Concept:
+* Use a table to handle complex business rules — combine conditions and results.
+
+### Example (Checkout Flow):
+
+Condition | Payment Method | Coupon Applied | Expected Discount
+-- | -- | -- | --
+1 | Credit Card | Yes | 10%
+2 | Credit Card | No | 0%
+3 | PayPal | Yes | 5%
+4 | PayPal | No | 0%
+
+### More
+* Shipping method (Standard, Express)
+* Order value (below or above $100)
+* Membership level (Normal, VIP)
